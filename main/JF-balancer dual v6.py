@@ -14,7 +14,7 @@ from matplotlib.figure import Figure
 
 N_MESURES = 5
 COULEURS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#9467bd", "#8c564b"]
-BAUDRATE = 250000
+BAUDRATE = 115200
 PORT_PAR_DEFAUT = "COM3"      # présélectionné s'il est présent
 POLAR_RMAX = 0.3          # échelle par défaut (aucune mesure)
 POLAR_MARGE = 1.3         # échelle = 130 % de la valeur max

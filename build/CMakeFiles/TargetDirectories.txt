@@ -676,3 +676,10 @@ C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/
 C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/main/CMakeFiles/install.dir
 C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/main/CMakeFiles/install/local.dir
 C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/main/CMakeFiles/install/strip.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/__idf_BMI088.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/edit_cache.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/rebuild_cache.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/list_install_components.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/install.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/install/local.dir
+C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/esp-idf/BMI088/CMakeFiles/install/strip.dir

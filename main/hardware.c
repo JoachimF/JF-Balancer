@@ -5,8 +5,8 @@
 #include "driver/gpio.h"
 
 #define HIGH_PASS_FILTER MPU6050_DHPF_RESET
-#define DLPF MPU6050_DLPF_0
-#define RATE 7
+#define DLPF MPU6050_DLPF_1
+#define RATE 0
 #define TAG "HARDWARE"
 #define GYRO2 1
 

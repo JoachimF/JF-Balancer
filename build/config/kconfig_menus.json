@@ -4822,135 +4822,260 @@
     {
         "children": [
             {
-                "children": [],
-                "depends_on": null,
-                "help": null,
-                "id": "ENV_GPIO_RANGE_MIN",
-                "name": "ENV_GPIO_RANGE_MIN",
-                "range": null,
-                "title": null,
-                "type": "int"
-            },
-            {
-                "children": [],
-                "depends_on": null,
-                "help": null,
-                "id": "ENV_GPIO_RANGE_MAX",
-                "name": "ENV_GPIO_RANGE_MAX",
-                "range": null,
-                "title": null,
-                "type": "int"
-            },
-            {
-                "children": [],
-                "depends_on": null,
-                "help": null,
-                "id": "ENV_GPIO_IN_RANGE_MAX",
-                "name": "ENV_GPIO_IN_RANGE_MAX",
-                "range": null,
-                "title": null,
-                "type": "int"
-            },
-            {
-                "children": [],
-                "depends_on": null,
-                "help": null,
-                "id": "ENV_GPIO_OUT_RANGE_MAX",
-                "name": "ENV_GPIO_OUT_RANGE_MAX",
-                "range": null,
-                "title": null,
-                "type": "int"
-            },
-            {
                 "children": [
                     {
                         "children": [],
-                        "depends_on": "<choice BLINK_LED>",
+                        "depends_on": "<choice BALANCER_IMU_TYPE>",
                         "help": null,
-                        "id": "BLINK_LED_GPIO",
-                        "name": "BLINK_LED_GPIO",
+                        "id": "BALANCER_IMU_BMI088",
+                        "name": "BALANCER_IMU_BMI088",
                         "range": null,
-                        "title": "GPIO",
+                        "title": "BMI088 (Haute pr\u00e9cision / Vibrations)",
                         "type": "bool"
                     },
                     {
                         "children": [],
-                        "depends_on": "<choice BLINK_LED>",
+                        "depends_on": "<choice BALANCER_IMU_TYPE>",
                         "help": null,
-                        "id": "BLINK_LED_STRIP",
-                        "name": "BLINK_LED_STRIP",
+                        "id": "BALANCER_IMU_MPU6050",
+                        "name": "BALANCER_IMU_MPU6050",
                         "range": null,
-                        "title": "LED strip",
+                        "title": "MPU6050 (Standard)",
                         "type": "bool"
                     }
                 ],
                 "depends_on": null,
-                "help": "Select the LED type. A normal level controlled LED or an addressable LED strip.\nThe default selection is based on the Espressif DevKit boards.\nYou can change the default selection according to your board.",
-                "id": "example-configuration-blink-led-type",
-                "name": "BLINK_LED",
-                "title": "Blink LED type",
+                "help": null,
+                "id": "configuration-turbine-balancer-mod\u00e8le-d-acc\u00e9l\u00e9rom\u00e8tre",
+                "name": "BALANCER_IMU_TYPE",
+                "title": "Mod\u00e8le d'acc\u00e9l\u00e9rom\u00e8tre",
                 "type": "choice"
             },
             {
                 "children": [
                     {
                         "children": [],
-                        "depends_on": "SOC_RMT_SUPPORTED && <choice BLINK_LED_STRIP_BACKEND>",
+                        "depends_on": null,
                         "help": null,
-                        "id": "BLINK_LED_STRIP_BACKEND_RMT",
-                        "name": "BLINK_LED_STRIP_BACKEND_RMT",
+                        "id": "BALANCER_ISR1",
+                        "name": "BALANCER_ISR1",
                         "range": null,
-                        "title": "RMT",
-                        "type": "bool"
+                        "title": "ISR IMU1",
+                        "type": "int"
                     },
                     {
                         "children": [],
-                        "depends_on": "<choice BLINK_LED_STRIP_BACKEND>",
+                        "depends_on": null,
                         "help": null,
-                        "id": "BLINK_LED_STRIP_BACKEND_SPI",
-                        "name": "BLINK_LED_STRIP_BACKEND_SPI",
+                        "id": "BALANCER_ISR2",
+                        "name": "BALANCER_ISR2",
                         "range": null,
-                        "title": "SPI",
-                        "type": "bool"
+                        "title": "ISR IMU2",
+                        "type": "int"
                     }
                 ],
-                "depends_on": "BLINK_LED_STRIP",
-                "help": "Select the backend peripheral to drive the LED strip.",
-                "id": "example-configuration-led-strip-backend-peripheral",
-                "name": "BLINK_LED_STRIP_BACKEND",
-                "title": "LED strip backend peripheral",
-                "type": "choice"
+                "depends_on": null,
+                "id": "configuration-turbine-balancer-isr",
+                "title": "ISR",
+                "type": "menu"
             },
             {
-                "children": [],
-                "depends_on": null,
-                "help": "GPIO number (IOxx) to blink on and off the LED.\nSome GPIOs are used for other purposes (flash connections, etc.) and cannot be used to blink.",
-                "id": "BLINK_GPIO",
-                "name": "BLINK_GPIO",
-                "range": [
-                    0,
-                    33
+                "children": [
+                    {
+                        "children": [],
+                        "depends_on": null,
+                        "help": null,
+                        "id": "BALANCER_LASER_PIN",
+                        "name": "BALANCER_LASER_PIN",
+                        "range": null,
+                        "title": "Laser PIN",
+                        "type": "int"
+                    }
                 ],
-                "title": "Blink GPIO number",
-                "type": "int"
+                "depends_on": null,
+                "id": "configuration-turbine-balancer-laser-pin",
+                "title": "Laser Pin",
+                "type": "menu"
             },
             {
-                "children": [],
-                "depends_on": null,
-                "help": "Define the blinking period in milliseconds.",
-                "id": "BLINK_PERIOD",
-                "name": "BLINK_PERIOD",
-                "range": [
-                    10,
-                    3600000
+                "children": [
+                    {
+                        "children": [],
+                        "depends_on": null,
+                        "help": null,
+                        "id": "BALANCER_STROBE_PIN",
+                        "name": "BALANCER_STROBE_PIN",
+                        "range": null,
+                        "title": "Strobe PIN",
+                        "type": "int"
+                    }
                 ],
-                "title": "Blink period in ms",
-                "type": "int"
+                "depends_on": null,
+                "id": "configuration-turbine-balancer-strobe-pin",
+                "title": "Strobe PIN",
+                "type": "menu"
+            },
+            {
+                "children": [
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "BALANCER_SPI_MISO",
+                        "name": "BALANCER_SPI_MISO",
+                        "range": null,
+                        "title": "Broche SPI MISO",
+                        "type": "int"
+                    },
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "BALANCER_SPI_MOSI",
+                        "name": "BALANCER_SPI_MOSI",
+                        "range": null,
+                        "title": "Broche SPI MOSI",
+                        "type": "int"
+                    },
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "BALANCER_SPI_CLK",
+                        "name": "BALANCER_SPI_CLK",
+                        "range": null,
+                        "title": "Broche SPI CLK",
+                        "type": "int"
+                    },
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "BALANCER_SPI_CS1",
+                        "name": "BALANCER_SPI_CS1",
+                        "range": null,
+                        "title": "Broche CS Acc\u00e9l\u00e9rom\u00e8tre 1",
+                        "type": "int"
+                    },
+                    {
+                        "children": [
+                            {
+                                "children": [],
+                                "depends_on": "BALANCER_USE_SECOND_BMI088 && BALANCER_IMU_BMI088",
+                                "help": null,
+                                "id": "BALANCER_SPI_CS2",
+                                "name": "BALANCER_SPI_CS2",
+                                "range": null,
+                                "title": "Broche CS Acc\u00e9l\u00e9rom\u00e8tre 2",
+                                "type": "int"
+                            }
+                        ],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "BALANCER_USE_SECOND_BMI088",
+                        "name": "BALANCER_USE_SECOND_BMI088",
+                        "range": null,
+                        "title": "Activer un deuxi\u00e8me BMI088",
+                        "type": "bool"
+                    },
+                    {
+                        "children": [
+                            {
+                                "children": [],
+                                "depends_on": "<choice BALANCER_ACCEL_RANGE>",
+                                "help": null,
+                                "id": "BALANCER_RANGE_3G",
+                                "name": "BALANCER_RANGE_3G",
+                                "range": null,
+                                "title": "3G",
+                                "type": "bool"
+                            },
+                            {
+                                "children": [],
+                                "depends_on": "<choice BALANCER_ACCEL_RANGE>",
+                                "help": null,
+                                "id": "BALANCER_RANGE_6G",
+                                "name": "BALANCER_RANGE_6G",
+                                "range": null,
+                                "title": "6G",
+                                "type": "bool"
+                            },
+                            {
+                                "children": [],
+                                "depends_on": "<choice BALANCER_ACCEL_RANGE>",
+                                "help": null,
+                                "id": "BALANCER_RANGE_12G",
+                                "name": "BALANCER_RANGE_12G",
+                                "range": null,
+                                "title": "12G",
+                                "type": "bool"
+                            },
+                            {
+                                "children": [],
+                                "depends_on": "<choice BALANCER_ACCEL_RANGE>",
+                                "help": null,
+                                "id": "BALANCER_RANGE_24G",
+                                "name": "BALANCER_RANGE_24G",
+                                "range": null,
+                                "title": "24G",
+                                "type": "bool"
+                            }
+                        ],
+                        "depends_on": "BALANCER_IMU_BMI088",
+                        "help": null,
+                        "id": "configuration-turbine-balancer-param\u00e8tres-spi-bmi088--plage-de-mesure-de-l-acc\u00e9l\u00e9rom\u00e8tre",
+                        "name": "BALANCER_ACCEL_RANGE",
+                        "title": "Plage de mesure de l'acc\u00e9l\u00e9rom\u00e8tre",
+                        "type": "choice"
+                    }
+                ],
+                "depends_on": "BALANCER_IMU_BMI088",
+                "id": "configuration-turbine-balancer-param\u00e8tres-spi-bmi088-",
+                "title": "Param\u00e8tres SPI (BMI088)",
+                "type": "menu"
+            },
+            {
+                "children": [
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_MPU6050",
+                        "help": null,
+                        "id": "BALANCER_I2C_SDA",
+                        "name": "BALANCER_I2C_SDA",
+                        "range": null,
+                        "title": "Broche I2C SDA",
+                        "type": "int"
+                    },
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_MPU6050",
+                        "help": null,
+                        "id": "BALANCER_I2C_SCL",
+                        "name": "BALANCER_I2C_SCL",
+                        "range": null,
+                        "title": "Broche I2C SCL",
+                        "type": "int"
+                    },
+                    {
+                        "children": [],
+                        "depends_on": "BALANCER_IMU_MPU6050",
+                        "help": null,
+                        "id": "BALANCER_I2C_ADDR",
+                        "name": "BALANCER_I2C_ADDR",
+                        "range": null,
+                        "title": "Adresse I2C du MPU6050",
+                        "type": "hex"
+                    }
+                ],
+                "depends_on": "BALANCER_IMU_MPU6050",
+                "id": "configuration-turbine-balancer-param\u00e8tres-i2c-mpu6050-",
+                "title": "Param\u00e8tres I2C (MPU6050)",
+                "type": "menu"
             }
         ],
         "depends_on": null,
-        "id": "example-configuration",
-        "title": "Example Configuration",
+        "id": "configuration-turbine-balancer",
+        "title": "Configuration Turbine Balancer",
         "type": "menu"
     },
     {
