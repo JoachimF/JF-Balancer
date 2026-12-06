@@ -4,6 +4,22 @@
 #include "esp_log.h"
 #include <string.h>
 
+#if defined(CONFIG_BALANCER_RANGE_3G)
+    #define BALANCER_ACCEL_RANGE_G     3
+    #define BALANCER_ACCEL_REG_0X41    0x00U
+#elif defined(CONFIG_BALANCER_RANGE_6G)
+    #define BALANCER_ACCEL_RANGE_G     6
+    #define BALANCER_ACCEL_REG_0X41    0x01U
+#elif defined(CONFIG_BALANCER_RANGE_12G)
+    #define BALANCER_ACCEL_RANGE_G     12
+    #define BALANCER_ACCEL_REG_0X41    0x02U
+#elif defined(CONFIG_BALANCER_RANGE_24G)
+    #define BALANCER_ACCEL_RANGE_G     24
+    #define BALANCER_ACCEL_REG_0X41    0x03U
+#else
+    #error "Aucune plage d'accelerometre selectionnee dans menuconfig"
+#endif
+
 static const char *TAG = "BMI088_ACC";
 
 static BMI08_INTF_RET_TYPE esp32_spi_read(uint8_t reg_addr, uint8_t *reg_data, uint32_t len, void *intf_ptr) {
@@ -89,6 +105,27 @@ esp_err_t bmi088_esp32_init(bmi088_esp32_t *imu, spi_host_device_t host, int cs_
     return ESP_OK;
 }
 
+float bmi088_raw_to_g(int16_t raw_lsb)
+{
+    // Equivaut a : 2^(reg_0x41 + 1) * 1.5f
+    // Le decalage binaire (1 << ...) remplace avantageusement pow()
+    float range_g = (float)(1 << ((BALANCER_ACCEL_REG_0X41) + 1)) * 1.5f;
+
+    return ((float)raw_lsb / 32768.0f) * range_g;
+}
+
 esp_err_t bmi088_esp32_read_accel(bmi088_esp32_t *imu, struct bmi08_sensor_data *acc) {
-    return (bmi08a_get_data(acc, &imu->dev) == BMI08_OK) ? ESP_OK : ESP_FAIL;
+    
+    struct bmi08_sensor_data acc_tmp ;
+    if(bmi08a_get_data(&acc_tmp, &imu->dev) == BMI08_OK)
+    { 
+        //Accel_Y_int16 / 32768 * 1000 * 2^(<0x41> + 1) * 1.5
+        acc->x = bmi088_raw_to_g(acc_tmp.x) ;
+        acc->y = bmi088_raw_to_g(acc_tmp.y) ;
+        acc->z = bmi088_raw_to_g(acc_tmp.z) ;
+        return (ESP_OK) ;
+    } else 
+    {
+        return (ESP_FAIL) ;
+    }
 }

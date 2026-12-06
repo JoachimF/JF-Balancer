@@ -11,6 +11,7 @@
 #define GYRO2 1
 
 
+#ifdef CONIG_BALANCER_IMU_MPU6050
 void config_mpu(mpu6050_dev_t *dev1,mpu6050_dev_t *dev2)
 {
    
@@ -89,3 +90,5 @@ void config_mpu(mpu6050_dev_t *dev1,mpu6050_dev_t *dev2)
     vTaskDelay(100 / portTICK_PERIOD_MS);
 
 }
+#endif
+

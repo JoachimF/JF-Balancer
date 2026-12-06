@@ -25,11 +25,12 @@
 #include <complex.h>
 #include "calibration.h"
 #include "driver/gptimer.h"
-#include "hal.c"
-//#include "esp_psram.h"
+#include "hal.h"
+#include "../components/BMI088/bmi088_esp32.h"
 
-#define MPU60501_INT_PIN CONFIG_BALANCER_ISR1
-#define MPU60502_INT_PIN CONFIG_BALANCER_ISR2
+
+#define IMU1_INT_PIN CONFIG_BALANCER_ISR1
+#define IMU2_INT_PIN CONFIG_BALANCER_ISR2
 #define LASER_INT_PIN CONFIG_BALANCER_LASER_PIN
 #define LED_PIN CONFIG_BALANCER_STROBE_PIN
 
@@ -43,12 +44,23 @@
 
 #define EVT_START1  (1 << 0)
 
+#ifdef CONFIG_BALANCER_IMU_BMI088
+bmi088_esp32_t imu1, imu2;
+#endif
+#ifdef CONIG_BALANCER_IMU_MPU6050
+mpu6050_dev_t dev1 = { 0 };
+mpu6050_dev_t dev2 = { 0 };
+#endif
+
 servo_t esc ;
 uint32_t RPM ;
 uint32_t ppm ;
 _param_t param = {
+    .bearings_distance = 94.0f,
+    .plane_1_mm = -10.0f ,
+    .plane_2_mm = 15.0f ,
     .nb_tour_mesure = 50,
-    .distance_plan_mm = 100,
+    //.distance_plan_mm = 100,
     .rayon_test_A_mm = 35,
     .rayon_test_B_mm = 20,
     .nb_echantillons = 1024,
@@ -100,8 +112,6 @@ static volatile uint32_t laser_rpm ;
 
 static volatile uint32_t laser_timestamp[MAX_TOURS] ;
 
-mpu6050_dev_t dev1 = { 0 };
-mpu6050_dev_t dev2 = { 0 };
 uint32_t nb_sample = 0, nb_sample2 = 0 ;
 //bool get_data = 0 ;
 
@@ -120,7 +130,7 @@ static volatile int32_t laser_count = 10 ;
 
 balourd_t balourd_A,balourd_B ;
 
-static void IRAM_ATTR mpu6050_isr(void* arg)
+static void IRAM_ATTR imu_1_isr(void* arg)
 {
     BaseType_t woken = pdFALSE;
     current_time = esp_timer_get_time() ;
@@ -138,7 +148,7 @@ static void IRAM_ATTR mpu6050_isr(void* arg)
     //if (woken) portYIELD_FROM_ISR();
 }
 
-static void IRAM_ATTR mpu60502_isr(void* arg)
+static void IRAM_ATTR imu_2_isr(void* arg)
 {
     BaseType_t woken = pdFALSE;
     current_time2 = esp_timer_get_time() ;
@@ -268,8 +278,8 @@ int declencher_mesure(uint16_t c_rpm) {
     envoyer_donnees_mesure() ;
     calcul_des_resultats() ;
     return true ;
-    //ESP_ERROR_CHECK(gpio_intr_enable(MPU60501_INT_PIN)) ;
-    //ESP_ERROR_CHECK(gpio_intr_enable(MPU60502_INT_PIN)) ;
+    //ESP_ERROR_CHECK(gpio_intr_enable(IMU1_INT_PIN)) ;
+    //ESP_ERROR_CHECK(gpio_intr_enable(IMU2_INT_PIN)) ;
 
 }
 
@@ -323,20 +333,20 @@ void lancer_les_mesure(void)
 void task_lecture_accel2()
 {
     float accely ;
+    struct bmi08_sensor_data acc2 ;
     uint64_t decalage ;
-    gpio_config_t io_conf_mpu60502_isr = {
-        .pin_bit_mask = (1ULL << MPU60502_INT_PIN), // Sélection de la broche
+    gpio_config_t io_conf_imu_2_isr = {
+        .pin_bit_mask = (1ULL << IMU2_INT_PIN), // Sélection de la broche
         .mode = GPIO_MODE_INPUT,                   // Mode Entrée
         .pull_up_en = GPIO_PULLUP_ENABLE,          // Active la résistance de Pull-up interne
         .pull_down_en = GPIO_PULLDOWN_DISABLE,      // Désactive la résistance de Pull-down
         .intr_type = GPIO_INTR_POSEDGE             // Déclenchement sur Flanc Descendant (Falling Edge)
     };
-    ESP_LOGI(TAG, "Config GPIO 33") ;
-    ESP_ERROR_CHECK(gpio_config(&io_conf_mpu60502_isr));
+    ESP_LOGI(TAG, "Config GPIO %d",IMU2_INT_PIN) ;
+    ESP_ERROR_CHECK(gpio_config(&io_conf_imu_2_isr));
 
-    ESP_ERROR_CHECK(gpio_isr_handler_add(MPU60502_INT_PIN, mpu60502_isr, (void*) MPU60502_INT_PIN));
-    ESP_ERROR_CHECK(gpio_intr_enable(MPU60502_INT_PIN)) ;
-    ESP_LOGI(TAG, "Config GPIO 12") ;
+    ESP_ERROR_CHECK(gpio_isr_handler_add(IMU2_INT_PIN, imu_2_isr, (void*) IMU2_INT_PIN));
+    ESP_ERROR_CHECK(gpio_intr_enable(IMU2_INT_PIN)) ;
     
     ESP_LOGI(TAG, "Accel 2 TASK OK") ;
     while(1) {
@@ -351,12 +361,19 @@ void task_lecture_accel2()
             //ESP_ERROR_CHECK(mpu6050_get_acceleration(&dev2, &accel2));
             if(mesure_encours2)
             {
-                gpio_intr_disable(MPU60502_INT_PIN) ;
+                gpio_intr_disable(IMU2_INT_PIN) ;
+                #ifdef CONIG_BALANCER_IMU_MPU6050
                 ESP_ERROR_CHECK(mpu6050_get_acceleration_axis(&dev2,MPU6050_Y_AXIS, &accely)) ;
                 raw_data2[nb_sample2].gyroy = -accely;
+                #endif
+                #ifdef CONFIG_BALANCER_IMU_BMI088
+                ESP_ERROR_CHECK(bmi088_esp32_read_accel(&imu2, &acc2)) ;
+                raw_data2[nb_sample2].gyroy = acc2.y ;
+                #endif
+                
                 //raw_data2[nb_sample2].time = current_time2 - laser_first ;
                 if (++nb_sample2 >= SAMPLES) mesure_encours2 = false;
-                gpio_intr_enable(MPU60502_INT_PIN) ;
+                gpio_intr_enable(IMU2_INT_PIN) ;
             }
 
         //}   
@@ -368,20 +385,21 @@ void task_lecture_accel2()
 void task_lecture_accel1()
 {
     float accely ;
+    struct bmi08_sensor_data acc1 ;
     uint64_t decalage = 0 ;
-    gpio_config_t io_conf_mpu6050_isr = {
-        .pin_bit_mask = (1ULL << MPU60501_INT_PIN), // Sélection de la broche
+    gpio_config_t io_conf_imu_1_isr = {
+        .pin_bit_mask = (1ULL << IMU1_INT_PIN), // Sélection de la broche
         .mode = GPIO_MODE_INPUT,                   // Mode Entrée
         .pull_up_en = GPIO_PULLUP_ENABLE,          // Active la résistance de Pull-up interne
         .pull_down_en = GPIO_PULLDOWN_DISABLE,      // Désactive la résistance de Pull-down
         .intr_type = GPIO_INTR_POSEDGE             // Déclenchement sur Flanc Descendant (Falling Edge)
     };
-    ESP_LOGI(TAG, "Config GPIO 19") ;
-    ESP_ERROR_CHECK(gpio_config(&io_conf_mpu6050_isr));
+    ESP_LOGI(TAG, "Config GPIO %d",IMU1_INT_PIN) ;
+    ESP_ERROR_CHECK(gpio_config(&io_conf_imu_1_isr));
 
     ESP_LOGI(TAG, "Config handler mpu") ;
-    ESP_ERROR_CHECK(gpio_isr_handler_add(MPU60501_INT_PIN, mpu6050_isr, (void*) MPU60501_INT_PIN));
-    ESP_ERROR_CHECK(gpio_intr_enable(MPU60501_INT_PIN)) ;
+    ESP_ERROR_CHECK(gpio_isr_handler_add(IMU1_INT_PIN, imu_1_isr, (void*) IMU1_INT_PIN));
+    ESP_ERROR_CHECK(gpio_intr_enable(IMU1_INT_PIN)) ;
 
     ESP_LOGI(TAG, "Accel 1 TASK OK") ;
     while(1) {
@@ -404,14 +422,21 @@ void task_lecture_accel1()
             //ESP_ERROR_CHECK(mpu6050_get_acceleration(&dev1, &accel));
             if(mesure_encours)
             {
-                gpio_intr_disable(MPU60501_INT_PIN) ;
+                gpio_intr_disable(IMU1_INT_PIN) ;
                 decalage = esp_timer_get_time() - current_time ;
+                #ifdef CONIG_BALANCER_IMU_MPU6050
                 ESP_ERROR_CHECK(mpu6050_get_acceleration_axis(&dev1,MPU6050_Y_AXIS, &accely)) ;
-                raw_data1[nb_sample].gyroy = accely;
+                raw_data1[nb_sample].gyroy = accely ;
+                #endif
+                #ifdef CONFIG_BALANCER_IMU_BMI088
+                ESP_ERROR_CHECK(bmi088_esp32_read_accel(&imu1, &acc1)) ;
+                raw_data1[nb_sample].gyroy = acc1.y ;
+                #endif
+                
                  
                 //raw_data1[nb_sample].time = current_time - laser_first ;
                 if (++nb_sample >= SAMPLES) mesure_encours = false;
-                gpio_intr_enable(MPU60501_INT_PIN) ;
+                gpio_intr_enable(IMU1_INT_PIN) ;
                 /*if (nb_sample % 50 == 0) {
                     ESP_LOGI(TAG,"Décalage %lldµs - %lldµs",decalage,raw_data1[nb_sample-1].time) ;
                 }*/
@@ -613,6 +638,7 @@ void task_regul_rpm()
         laser_rpm = 0 ;
 }
 
+#ifdef CONIG_BALANCER_IMU_MPU6050
 void task(void *ignore)
 {
     i2c_dev_t dev = { 0 };
@@ -649,6 +675,7 @@ void task(void *ignore)
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
+#endif
 
 void init_led_timer(void)
 {
@@ -746,16 +773,21 @@ void app_main(void)
 {
     //data_mpu_t raw_data1[SAMPLES] ;
     //data_mpu_t raw_data2[SAMPLES] ;
-    read_bmi088() ;
     raw_data1 = (data_mpu_t*) malloc(4096 * sizeof(data_mpu_t));
     raw_data2 = (data_mpu_t*) malloc(4096 * sizeof(data_mpu_t));
     mesure_encours = false ; 
     mesure_encours2 = false ; 
     START_MESURE = false ;
     init_start_led_timer() ;
-    ESP_ERROR_CHECK(i2cdev_init());
-    config_mpu(&dev1,&dev2) ;
+    
 
+    #ifdef CONFIG_BALANCER_IMU_BMI088
+    config_imu(&imu1,&imu2) ;
+    #endif
+    #ifdef CONFIG_BALANCER_IMU_MPU6050
+    ESP_ERROR_CHECK(i2cdev_init());
+    config_mpu(&dev1,&dev2) ;   
+    #endif
     ESP_ERROR_CHECK(servo_init(&esc,GPIO_NUM_23,LEDC_CHANNEL_0)) ;
     //ESP_LOGI(TAG, "Création de l'évenement") ;
     //data_rdy = xEventGroupCreate();
@@ -794,9 +826,9 @@ void app_main(void)
     vTaskDelay(100 / portTICK_PERIOD_MS);
 
 
-    ESP_LOGI(TAG, "Config GPIO 4") ;
+    ESP_LOGI(TAG, "Config GPIO %d",LASER_INT_PIN) ;
     ESP_ERROR_CHECK(gpio_config(&io_conf_laser_isr));
-    ESP_LOGI(TAG, "Config GPIO 4") ;
+    ESP_LOGI(TAG, "Config GPIO %d",LED_PIN) ;
     ESP_ERROR_CHECK(gpio_config(&io_led));
     gpio_set_level(LED_PIN,0) ;
     // 3. Installer le service d'interruption global du périphérique GPIO

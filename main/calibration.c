@@ -51,17 +51,78 @@ static bool mesure_moyenne(uint16_t rpm, cplx *V1, cplx *V2)
     return true;
 }
 
+static int cal_matrice_geom_coeffs(const _param_t *param)
+{
+    if (!param) return -1;
+    if (param->bearings_distance <= 1e-3f) return -1;
+
+    double xA = 0.0;
+    double xB = (double)param->bearings_distance;
+    double L  = xB - xA;
+
+    double x1 = (double)param->plane_1_mm;
+    double x2 = xB + (double)param->plane_2_mm;
+
+    float span_ab     = xB - xA;
+    float dist_planes = fabsf(x2 - x1);
+
+    printf("[CAL] geom (mm) : A=%.1f, B=%.1f | P1=%.1f, P2=%.1f | entraxe=%.1f, ecart_plans=%.1f\n",
+           xA, xB, x1, x2, span_ab, dist_planes);
+
+    if (dist_planes < 1e-3f) {
+        printf("[CAL] plans d'equilibrage confondus\n");
+        return -1;
+    }
+
+
+
+    if (fabs(x2 - x1) < 1e-3) return -1; /* Plans confondus */
+
+    /* Colonne 1 : influence du plan 1 sur capteurs A (1) et B (2) */
+    calibration.g11 = 1.0 - (x1 - xA) / L;
+    calibration.g21 = (x1 - xA) / L;
+
+    /* Colonne 2 : influence du plan 2 sur capteurs A (1) et B (2) */
+    calibration.g12 = 1.0 - (x2 - xA) / L;
+    calibration.g22 = (x2 - xA) / L;
+
+    return 0;
+}
 /* ------------------------------------------------------- matrice d'influence */
 // Calcule H à partir de V0, VA, VB et des masses d'essai (en g.mm).
 static int cal_matrice(const _param_t *param)
 {
+    if (!param || param->rayon_test_A_mm == 0 || param->rayon_test_B_mm == 0) return -1;
+
+    if (cal_matrice_geom_coeffs(param) != 0) {
+        return -1;
+    }
+    calibration.det_g = calibration.g11 * calibration.g22 - calibration.g12 * calibration.g21;
+    if (fabs(calibration.det_g) < 1e-6) {
+        printf("[CAL] matrice geometrique singuliere\n");
+        return -1;
+    }
+
     cplx mA = mass_c(MASSE_ESSAI_A_G * param->rayon_test_A_mm, ANGLE_ESSAI_A);   // g.mm
     cplx mB = mass_c(MASSE_ESSAI_B_G * param->rayon_test_B_mm, ANGLE_ESSAI_B);   // g.mm
 
-    calibration.a11 = (calibration.cal_VA[0] - calibration.cal_V0[0]) / mA;
+    /*calibration.a11 = (calibration.cal_VA[0] - calibration.cal_V0[0]) / mA;
     calibration.a21 = (calibration.cal_VA[1] - calibration.cal_V0[1]) / mA;
     calibration.a12 = (calibration.cal_VB[0] - calibration.cal_V0[0]) / mB;
-    calibration.a22 = (calibration.cal_VB[1] - calibration.cal_V0[1]) / mB;
+    calibration.a22 = (calibration.cal_VB[1] - calibration.cal_V0[1]) / mB;*/
+
+    // Matrice brute mesurée H_mes = [h11 h12; h21 h22]
+    cplx h11 = (calibration.cal_VA[0] - calibration.cal_V0[0]) / mA;
+    cplx h21 = (calibration.cal_VA[1] - calibration.cal_V0[1]) / mA;
+    cplx h12 = (calibration.cal_VB[0] - calibration.cal_V0[0]) / mB;
+    cplx h22 = (calibration.cal_VB[1] - calibration.cal_V0[1]) / mB;
+
+    // On factorise la géométrie : H_mes = A * G  =>  A = H_mes * G^-1
+    // A représente maintenant les gains/phases dynamiques purs (sans l'effet de levier)
+    calibration.a11 = ( h11 * calibration.g22 - h12 * calibration.g21) / calibration.det_g;
+    calibration.a12 = (-h11 * calibration.g12 + h12 * calibration.g11) / calibration.det_g;
+    calibration.a21 = ( h21 * calibration.g22 - h22 * calibration.g21) / calibration.det_g;
+    calibration.a22 = (-h21 * calibration.g12 + h22 * calibration.g11) / calibration.det_g;
 
     calibration.det = calibration.a11 * calibration.a22 - calibration.a12 * calibration.a21;
     calibration.conditionnement = cabs(calibration.det) /
@@ -190,6 +251,7 @@ void cal_charger(const double ref[6][2], const _param_t *param)
     calibration.cal_VB[1] = polaire(ref[5][0], ref[5][1]);
     have_0 = have_A = have_B = true;
     cal_matrice(param);
+    cal_matrice_geom_coeffs(param) ;
 }
 
 void init_calibration(const _param_t *param)

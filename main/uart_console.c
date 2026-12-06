@@ -25,14 +25,15 @@ static void traiter_parametre(char *cmd)
     if (strcmp(cmd, "$$") == 0)
     {
         printf("$1=%u\r\n", param.nb_tour_mesure);
-        printf("$2=%u\r\n", param.distance_plan_mm);
+        printf("$2=%.3f\r\n", param.bearings_distance);
         printf("$3=%u\r\n", param.rayon_test_A_mm);
         printf("$4=%u\r\n", param.rayon_test_B_mm);
         printf("$5=%u\r\n", param.nb_echantillons);
         printf("$6=%u\r\n", param.rpm_mesure);
         printf("$7=%u\r\n", param.rayon_correction_A_mm);
         printf("$8=%u\r\n", param.rayon_correction_B_mm);
-
+        printf("$9=%.3f\r\n", param.plane_1_mm);
+        printf("$10=%.3f\r\n", param.plane_2_mm); 
         fflush(stdout);
         return;
     }
@@ -43,7 +44,22 @@ static void traiter_parametre(char *cmd)
         return;
 
     char *valeur_txt = end + 1;
-    long valeur = strtol(valeur_txt, &end, 10);
+    double valeurf = 0 ;
+    long valeur = 0  ;
+    switch (numero)
+    {
+         case 1: valeur = strtol(valeur_txt, &end, 10); break ;
+         case 2: valeurf = strtod(valeur_txt, &end); break ;
+         case 3:
+         case 4:
+         case 5:
+         case 6:
+         case 7:
+         case 8: valeur = strtol(valeur_txt, &end, 10); break ;
+         case 9:
+         case 10: valeurf = strtod(valeur_txt, &end); break ;
+    }
+
 
     if (end == valeur_txt || *end != '\0')
         return;
@@ -59,13 +75,15 @@ static void traiter_parametre(char *cmd)
                     param.nb_tour_mesure = (uint16_t)valeur;
                 }
                 break;
-        case 2: param.distance_plan_mm = (uint16_t)valeur; break;
+        case 2: param.bearings_distance = (double)valeurf; break;
         case 3: param.rayon_test_A_mm = (uint16_t)valeur; break;
         case 4: param.rayon_test_B_mm = (uint16_t)valeur; break;
         case 5: param.nb_echantillons = (uint16_t)valeur; break;
         case 6: param.rpm_mesure = (uint16_t)valeur; break;
         case 7: param.rayon_correction_A_mm = (uint16_t)valeur; break;
         case 8: param.rayon_correction_B_mm = (uint16_t)valeur; break;
+        case 9: param.plane_1_mm = (double)valeurf; break;
+        case 10: param.plane_2_mm = (double)valeurf; break;
 
         default: printf("Paramtere inconnu\n") ;
         break;

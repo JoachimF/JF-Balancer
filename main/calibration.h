@@ -32,6 +32,8 @@ typedef struct
     cplx cal_VB[2];          // avec la masse d'essai dans le plan B
     cplx a11, a12, a21, a22; // matrice d'influence (V par g.mm)
     cplx det;
+    double g11, g12, g21, g22; // matrice géométrique
+    double det_g;
     double conditionnement;
     bool calibre;            // vrai quand la matrice est valide
 } calibration_data_t;
