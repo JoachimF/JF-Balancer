@@ -3,71 +3,71 @@
 166	1296	8182179997972403	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_gpio.c.obj	303ebf8cb80027bf
 151	713	8182179997882108	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_efuse.c.obj	4f18422adcda1899
 58	741	8182179996981305	esp-idf/log/CMakeFiles/__idf_log.dir/log_noos.c.obj	445222dacdf32217
-46	950	8182179996880985	esp-idf/log/CMakeFiles/__idf_log.dir/log_buffers.c.obj	117673e6bf70e2fb
 3354	3980	8182180029914343	esp-idf/esp_bootloader_format/CMakeFiles/__idf_esp_bootloader_format.dir/esp_bootloader_desc.c.obj	f66fb5ba3a2e678d
 178	753	8182179998128876	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_longjmp.S.obj	1127543e237ba5f0
-1434	2301	8182180010795709	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj	f8aaa41f69efa9a7
-1217	1829	8182180008620600	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_table.c.obj	c550b93eee644a3e
+46	950	8182179996880985	esp-idf/log/CMakeFiles/__idf_log.dir/log_buffers.c.obj	117673e6bf70e2fb
 217	931	8182179998601970	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/esp_cpu_intr.c.obj	5c7a30e1939f43cf
-3476	3969	8182180031145538	esp-idf/hal/CMakeFiles/__idf_hal.dir/mpu_hal.c.obj	b31067fc2f7fb796
+1217	1829	8182180008620600	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_table.c.obj	c550b93eee644a3e
+1434	2301	8182180010795709	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj	f8aaa41f69efa9a7
 121	764	8182179997655370	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_uart.c.obj	4ea2e2a891b58fc8
+3476	3969	8182180031145538	esp-idf/hal/CMakeFiles/__idf_hal.dir/mpu_hal.c.obj	b31067fc2f7fb796
 80	778	8182179997234461	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_sys.c.obj	fd7b912fae3d2590
 5628	5873	8182180052733936	esp-idf/efuse/libefuse.a	24440ca71a015b4b
 30	979	8182179996751119	esp-idf/log/CMakeFiles/__idf_log.dir/log.c.obj	79fecefe5e8a19fa
 207	1216	8182179998445480	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/cpu.c.obj	ba90c6aae724c4dd
 714	2287	8182180003586924	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/rtc_clk.c.obj	ded79f2c298c5c3
 231	1234	8182179998759467	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_memory_utils.c.obj	1394366c055d07be
+1234	2239	8182180008777027	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_fields.c.obj	c42678f77a3ce6b8
 194	1250	8182179998345326	esp-idf/esp_common/CMakeFiles/__idf_esp_common.dir/src/esp_err_to_name.c.obj	dbb5d89210149e62
 1859	2739	8182180015022492	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_init.c.obj	a932379644e45667
-1234	2239	8182180008777027	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_fields.c.obj	c42678f77a3ce6b8
+134	1434	8182179997655370	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj	eca66c378c5a7858
+2809	3375	8182180024494420	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_console_loader.c.obj	1a9ce6ac1d07d175
 2331	3303	8182180019765646	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/flash_qio_mode.c.obj	a8bfd3e623826715
 3995	4348	8182180036392620	esp-idf/soc/CMakeFiles/__idf_soc.dir/dport_access_common.c.obj	6c2f936d509139c0
-2809	3375	8182180024494420	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_console_loader.c.obj	1a9ce6ac1d07d175
-134	1434	8182179997655370	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj	eca66c378c5a7858
+508	1555	8182180001539927	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/cpu_region_protect.c.obj	4e39f5d5c8852018
 8134	9009	8182180086446667	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/.bin_timestamp	69d14bc7e3785aa8
 798	2264	8182180004432862	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/rtc_time.c.obj	afc7d8a6ffe94199
-508	1555	8182180001539927	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/cpu_region_protect.c.obj	4e39f5d5c8852018
 741	1628	8182180003859711	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/rtc_clk_init.c.obj	a15a1ffe4a1c2823
 754	1708	8182180003965367	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/rtc_init.c.obj	ca740daa7e24dbb2
-1709	2809	8182180013469475	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common.c.obj	3a610cc14022284e
-1555	2770	8182180011984171	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj	b1c88b3d066ec19f
 932	1859	8182180005669247	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/chip_info.c.obj	876044a2295a24cd
-2239	2943	8182180018843148	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_encrypt.c.obj	62158052fbd73440
-950	2059	8182180005915682	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_err.c.obj	18b869ca68f80c8
+1555	2770	8182180011984171	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj	b1c88b3d066ec19f
+1709	2809	8182180013469475	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common.c.obj	3a610cc14022284e
 765	1872	8182180003965367	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32/rtc_sleep.c.obj	afe20071a5da3fe5
+950	2059	8182180005915682	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_err.c.obj	18b869ca68f80c8
+2239	2943	8182180018843148	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_encrypt.c.obj	62158052fbd73440
+1296	2033	8182180009410573	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj	b7a18e3088cbfe78
 4348	4873	8182180039857322	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/pcnt_periph.c.obj	92c5b4d707b4c9d6
 2265	2873	8182180019098319	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/secure_boot.c.obj	1b9a05ea4bc777cc
-1296	2033	8182180009410573	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj	b7a18e3088cbfe78
 1250	2331	8182180008937480	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_utility.c.obj	63941ee78adfabaf
 980	2440	8182180006142345	esp-idf/log/liblog.a	780b9095c1cf566
-3747	4359	8182180033799059	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/cache_hal_esp32.c.obj	f1b3e0613ee1829e
 1873	2612	8182180015172001	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_mem.c.obj	b5a816e8e70fe718
 2301	3476	8182180019469105	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash.c.obj	449762d2a8622bed
+3747	4359	8182180033799059	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/cache_hal_esp32.c.obj	f1b3e0613ee1829e
 1628	2672	8182180012633141	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/efuse_controller/keys/without_key_purposes/three_key_blocks/esp_efuse_api_key.c.obj	2bba97e1ce2574d0
 1829	2758	8182180014743577	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common_loader.c.obj	dcf4a01db69ae85e
 3376	3995	8182180030074967	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_wrap.c.obj	9bb034a9c9655ca8
-3409	4130	8182180030541937	esp-idf/esp_common/libesp_common.a	b5454eb8a513a9bf
 2033	2784	8182180016667339	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random.c.obj	4f370d19bc6d3b90
-3602	4229	8182180032470686	esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj	41dcfd0e1e01cec8
+3409	4130	8182180030541937	esp-idf/esp_common/libesp_common.a	b5454eb8a513a9bf
 2059	2796	8182180017002995	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_efuse.c.obj	4b586e20f03e1632
+3602	4229	8182180032470686	esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj	41dcfd0e1e01cec8
 2287	2886	8182180019324390	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random_esp32.c.obj	8e07340bbf2fd337
 2739	3602	8182180023836328	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_partitions.c.obj	fe25fa5ebaddc690
 2886	3354	8182180025311626	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32/bootloader_soc.c.obj	984ac34ff25b0047
 2440	3409	8182180020771658	esp-idf/esp_rom/libesp_rom.a	d9b63fab48dfbae8
-2771	3747	8182180024153122	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_init.c.obj	92ba849f5ffabec8
 2784	3444	8182180024153122	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_loader.c.obj	167e76e72ab6219
+2771	3747	8182180024153122	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_init.c.obj	92ba849f5ffabec8
 2796	3622	8182180024379570	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_console.c.obj	afa4df1d6b25565c
-4006	4373	8182180036453873	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/interrupts.c.obj	7aa34b3ff7bf5a93
-3623	4312	8182180032627167	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/efuse_hal.c.obj	eea5354792af4430
-3303	4118	8182180029440134	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_panic.c.obj	e4be9bb77c69e11a
 2612	3683	8182180022478197	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash_config_esp32.c.obj	5e5a3f62c23063dc
+3303	4118	8182180029440134	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_panic.c.obj	e4be9bb77c69e11a
+3623	4312	8182180032627167	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/efuse_hal.c.obj	eea5354792af4430
+4006	4373	8182180036453873	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/interrupts.c.obj	7aa34b3ff7bf5a93
 2873	3717	8182180025182090	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32/bootloader_sha.c.obj	2a5b35602b1f7e32
 2673	4006	8182180023174302	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_utility.c.obj	642b8f808184ad31
 3444	4016	8182180030818952	esp-idf/hal/CMakeFiles/__idf_hal.dir/hal_utils.c.obj	63c493949e15a23b
 2758	4081	8182180023996680	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp_image_format.c.obj	e1aa50d795c3cf91
 2943	4105	8182180025882806	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32/bootloader_esp32.c.obj	7badf6947c34652d
-4546	5168	8182180041832525	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/timer_periph.c.obj	c1a6cabf2c1092c2
 3981	4383	8182180036262485	esp-idf/soc/CMakeFiles/__idf_soc.dir/lldesc.c.obj	f0d8e34343d22e76
+4546	5168	8182180041832525	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/timer_periph.c.obj	c1a6cabf2c1092c2
 4017	4514	8182180036610288	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/gpio_periph.c.obj	e85b47d36fd4a234
 4081	4545	8182180037238351	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/uart_periph.c.obj	ae2c78b7267e34eb
 3684	4557	8182180033265733	esp-idf/hal/CMakeFiles/__idf_hal.dir/wdt_hal_iram.c.obj	8ee537863e9015f5
@@ -78,10 +78,10 @@
 4373	4892	8182180040167900	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/sdm_periph.c.obj	82113a9a718fb2cd
 4312	4903	8182180039477637	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/ledc_periph.c.obj	b0e2a04a4bf4bae2
 4359	4918	8182180040042712	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/rmt_periph.c.obj	9c2bc11ad28c4d3a
-5168	5375	8182180049462622	project_elf_src_esp32.c	9d28a2945228ff50
 4514	4958	8182180041497499	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/i2c_periph.c.obj	3ceba3d1c43e28fe
-4557	5324	8182180041988985	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/lcd_periph.c.obj	8e43ea614b3cde47
+5168	5375	8182180049462622	project_elf_src_esp32.c	9d28a2945228ff50
 4384	4971	8182180040285463	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/i2s_periph.c.obj	9dda464145268ce
+4557	5324	8182180041988985	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/lcd_periph.c.obj	8e43ea614b3cde47
 4131	5049	8182180037738127	esp-idf/esp_hw_support/libesp_hw_support.a	c8ff1cb82f5459d7
 4684	5235	8182180043275541	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/sdmmc_periph.c.obj	e4a704ef39e5ad95
 4656	5246	8182180043017954	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/mpi_periph.c.obj	1aa70217ab6ef921
@@ -108,44 +108,95 @@
 7362	7540	8182180070055326	esp-idf/main/libmain.a	cf221b4c31e09ca3
 7540	8134	8182180071856442	bootloader.elf	3104be4675a545f9
 8134	9009	8182180086446667	.bin_timestamp	69d14bc7e3785aa8
-9010	9292	8182180086494214	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-9010	9292	8182180086494214	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-54	8044	8182231510401066	build.ninja	2c5ecb96c552c8c3
-28	180	8182231511059480	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-28	180	8182231511059480	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-31	194	8182232781648066	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-31	194	8182232781648066	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	194	8182233711237320	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	194	8182233711237320	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	170	8182233966728395	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	170	8182233966728395	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	169	8182235164507307	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	169	8182235164507307	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-33	172	8182235789296382	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-33	172	8182235789296382	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	174	8182237482387294	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	174	8182237482387294	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-26	175	8182239475909263	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-26	175	8182239475909263	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-21	163	8182268168384290	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-21	163	8182268168384290	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-30	203	8182300688852258	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-30	203	8182300688852258	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-22	162	8182302249315712	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-22	162	8182302249315712	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	194	8182302927191351	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	194	8182302927191351	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-32	168	8182303224855328	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-32	168	8182303224855328	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-30	193	8182303525460745	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-30	193	8182303525460745	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	180	8182306975863631	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-29	180	8182306975863631	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-26	193	8182307990627243	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-26	193	8182307990627243	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-28	176	8182308168562636	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-28	176	8182308168562636	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-31	179	8182309418634207	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-31	179	8182309418634207	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	192	8182309916491485	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
-27	192	8182309916491485	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+80	904	8182868924881753	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+80	904	8182868924881753	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+20	45910	8182872194812218	build.ninja	2c5ecb96c552c8c3
+19	61259	8182872194812218	build.ninja	2c5ecb96c552c8c3
+53	242	8182872195862541	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+53	242	8182872195862541	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+21	214	8183679832372317	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+21	214	8183679832372317	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+35	699	8183685910782471	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+35	699	8183685910782471	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+21	180	8183689919810733	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+21	180	8183689919810733	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	188	8183693148393504	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	188	8183693148393504	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	270	8183695139167735	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	270	8183695139167735	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	195	8183696024168639	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	195	8183696024168639	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	254	8183697295292218	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	254	8183697295292218	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	211	8183697664797389	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	211	8183697664797389	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	196	8183698997814018	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	196	8183698997814018	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	202	8183701687294710	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	202	8183701687294710	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	200	8183702334017991	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	200	8183702334017991	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	194	8183702522122995	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	194	8183702522122995	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	190	8183702611598792	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	190	8183702611598792	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	192	8183706528106673	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	192	8183706528106673	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	173	8183707813829170	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	173	8183707813829170	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+26	202	8183714507981407	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+26	202	8183714507981407	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	220	8183720343217750	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	220	8183720343217750	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+35	213	8183720546864096	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+35	213	8183720546864096	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	170	8183721531996461	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	170	8183721531996461	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	191	8183721717671912	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	191	8183721717671912	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	182	8183723463625754	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	182	8183723463625754	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	164	8183725004694110	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	164	8183725004694110	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	198	8183725350597783	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	198	8183725350597783	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	188	8183726220680864	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	188	8183726220680864	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	191	8183726920747605	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	191	8183726920747605	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+17	168	8183727929336051	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+17	168	8183727929336051	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	190	8183728686073964	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	190	8183728686073964	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	207	8183729392927019	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	207	8183729392927019	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	170	8183736161791529	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	170	8183736161791529	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	178	8183736522764068	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+29	178	8183736522764068	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	190	8183737433919122	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+33	190	8183737433919122	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+25	171	8183737824078739	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+25	171	8183737824078739	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	163	8183739813403471	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	163	8183739813403471	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	235	8183739958981241	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+28	235	8183739958981241	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+26	201	8183742580803581	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+26	201	8183742580803581	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	171	8183743229213546	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+24	171	8183743229213546	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	182	8183743613614176	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+31	182	8183743613614176	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	193	8183746539861998	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	193	8183746539861998	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	184	8183748092018277	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	184	8183748092018277	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+34	178	8183749590292436	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+34	178	8183749590292436	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	178	8183752498523888	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+32	178	8183752498523888	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	238	8183753596293863	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+30	238	8183753596293863	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	194	8183761905578822	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f
+27	194	8183761905578822	C:/Users/Boby/Documents/GitHub/Turbine Balancer ESP32/JF-Balancer/build/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	e2d82f224ae2362f

@@ -13,6 +13,7 @@ typedef struct
     float bearings_distance ;      /* Distance en les roulement */
     float plane_1_mm;        /* écart entre le compresseur et le roulement négatif (ex: 60.0f) */
     float plane_2_mm;        /* écart entre la turbine et le roulement positif (ex: 260.0f) */
+    float angle_dephasage ;  // Angle pour le strobe
     uint16_t nb_tour_mesure ;
     //uint16_t distance_plan_mm ;
     uint16_t rayon_test_A_mm ;
@@ -21,6 +22,7 @@ typedef struct
     uint16_t rpm_mesure ;
     uint16_t rayon_correction_A_mm ;
     uint16_t rayon_correction_B_mm ;
+    
 
 }_param_t;
 

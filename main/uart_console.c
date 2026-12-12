@@ -34,6 +34,7 @@ static void traiter_parametre(char *cmd)
         printf("$8=%u\r\n", param.rayon_correction_B_mm);
         printf("$9=%.3f\r\n", param.plane_1_mm);
         printf("$10=%.3f\r\n", param.plane_2_mm); 
+        printf("$11=%.3f\r\n", param.angle_dephasage); 
         fflush(stdout);
         return;
     }
@@ -58,6 +59,7 @@ static void traiter_parametre(char *cmd)
          case 8: valeur = strtol(valeur_txt, &end, 10); break ;
          case 9:
          case 10: valeurf = strtod(valeur_txt, &end); break ;
+         case 11: valeurf = strtof(valeur_txt, &end); break ;
     }
 
 
@@ -84,6 +86,7 @@ static void traiter_parametre(char *cmd)
         case 8: param.rayon_correction_B_mm = (uint16_t)valeur; break;
         case 9: param.plane_1_mm = (double)valeurf; break;
         case 10: param.plane_2_mm = (double)valeurf; break;
+        case 11: param.angle_dephasage = (float)valeurf; break;
 
         default: printf("Paramtere inconnu\n") ;
         break;

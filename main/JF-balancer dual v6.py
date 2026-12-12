@@ -3,8 +3,11 @@ import serial.tools.list_ports
 import numpy as np
 import tkinter as tk
 from tkinter import ttk
+from tkinter import messagebox
 import threading
 import queue
+import re
+import time
 
 import matplotlib
 matplotlib.use("TkAgg")
@@ -69,6 +72,11 @@ class AcquisitionReelle:
     def en_cours(self):
         return self.thread is not None and self.thread.is_alive()
 
+    def calibrationavide(self, data_queue):
+            self.stop_event.clear()
+            self.thread = threading.Thread(target=self._run0, args=(data_queue,), daemon=True)
+            self.thread.start()
+
     def lancer(self, data_queue):
         self.stop_event.clear()
         self.thread = threading.Thread(target=self._cycle, args=(data_queue,), daemon=True)
@@ -96,6 +104,18 @@ class AcquisitionReelle:
         ligne = bytes(buf[:i])
         del buf[:i + 1]
         return ligne.decode("utf-8", errors="ignore").strip()
+
+    def _run0(self,data_queue):
+        try:
+            self.ser.reset_input_buffer()
+            self.ser.write(("m\r").encode("ascii"))
+            data_queue.put({"type": "SERIAL_TX", "data": "0\n"})
+        except ERR_SERIE as e:
+            if not self.stop_event.is_set():
+                data_queue.put({"type": "DECONNEXION", "msg": str(e)})
+        except Exception as e:
+            if not self.stop_event.is_set():
+                data_queue.put({"type": "ERREUR", "msg": str(e)})
 
     def _cycle(self, data_queue):
         try:
@@ -302,6 +322,11 @@ class App(tk.Tk):
 
         ttk.Separator(barre, orient="vertical").pack(side="left", fill="y", padx=12)
 
+        self.btn = ttk.Button(barre, text="Calibration", command=self.calibrer)
+        self.btn.pack(side="left", padx=2)
+
+        ttk.Separator(barre, orient="vertical").pack(side="left", fill="y", padx=12)
+
         self.btn = ttk.Button(barre, text="Lancer les mesures", command=self.lancer)
         self.btn.pack(side="left", padx=2)
         self.btn_reset = ttk.Button(barre, text="Reset des mesures", command=self.reset)
@@ -414,29 +439,31 @@ class App(tk.Tk):
             ("Vitesse de rotation cible", "tr/min", "6", "3000", "rpm"),           
             ("Rayon de correction avant", "mm", "7", "35", "rayon_av"),
             ("Rayon de correction arrière", "mm", "8", "20", "rayon_ar"),
+            ("Distance plan 1", "mm", "9", "0", "plane_1_mm"),
+            ("Distance plan 2", "mm", "10", "0", "plane_2_mm"),
         ]
         self.vars_parametres = {}
 
-        ttk.Label(cadre, text="Paramètre").grid(row=1, column=0, sticky="w", padx=(0, 20))
-        ttk.Label(cadre, text="Valeur").grid(row=1, column=1, sticky="w")
-        ttk.Label(cadre, text="Unité").grid(row=1, column=2, sticky="w")
+        ttk.Label(cadre, text="Paramètre").grid(row=1, column=1, sticky="e", padx=(0, 20))
+        ttk.Label(cadre, text="Valeur").grid(row=1, column=2, sticky="e")
+        ttk.Label(cadre, text="Unité").grid(row=1, column=3, sticky="e")
 
         for row, (label, unite, numero, valeur, cle) in enumerate(self.parametres_carte, start=2):
             ttk.Label(cadre, text=f"{label}  [${numero}]").grid(
-                row=row, column=0, sticky="w", pady=5, padx=(0, 20)
+                row=row, column=1, sticky="e", pady=5, padx=(0, 20)
             )
             var = tk.StringVar(value=valeur)
             self.vars_parametres[cle] = var
             entree = ttk.Entry(cadre, textvariable=var, width=16)
-            entree.grid(row=row, column=1, sticky="w", pady=5)
-            ttk.Label(cadre, text=unite).grid(row=row, column=2, sticky="w", padx=8)
+            entree.grid(row=row, column=2, sticky="e", pady=5)
+            ttk.Label(cadre, text=unite).grid(row=row, column=3, sticky="e", padx=8)
 
         self.var_apercu_commandes = tk.StringVar()
         ttk.Label(cadre, text="Commandes qui seront envoyées :").grid(
-            row=10, column=0, columnspan=3, sticky="w", pady=(18, 4)
+            row=7, column=0, columnspan=3, sticky="w", pady=(18, 4)
         )
         self.txt_commandes = tk.Text(cadre, height=9, width=58, wrap="none", state="disabled")
-        self.txt_commandes.grid(row=11, column=0, columnspan=3, sticky="w")
+        self.txt_commandes.grid(row=2, column=0, columnspan=3, sticky="w")
         self._maj_apercu_commandes()
 
         boutons = ttk.Frame(cadre)
@@ -466,7 +493,7 @@ class App(tk.Tk):
 
         ttk.Label(
             cadre,
-            text=("Attention : la correspondance $1…$8 est proposée côté logiciel. "
+            text=("Attention : la correspondance $1…$10 est proposée côté logiciel. "
                   "Le firmware de la carte doit interpréter exactement ces mêmes numéros "
                   "et unités avant que l'envoi soit utilisé."),
             foreground="#9a5700",
@@ -515,7 +542,7 @@ class App(tk.Tk):
         self.txt_journal_serie.configure(state="normal")
         # Préfixe RX/TX au début de chaque bloc, sans attendre un caractère LF.
         self.txt_journal_serie.insert("end", f"{texte}")
-        if not texte.endswith("\n"):
+        if not texte.endswith("\r"):
             self.txt_journal_serie.insert("end", "")
         nb_lignes = int(self.txt_journal_serie.index("end-1c").split(".")[0])
         if nb_lignes > 5000:
@@ -559,25 +586,75 @@ class App(tk.Tk):
         self.txt_commandes.delete("1.0", "end")
         self.txt_commandes.insert("1.0", contenu)
         self.txt_commandes.configure(state="disabled")
+#    def lire_parametres(self):
+#        if not self.source.connecte or not self.pret:
+#            self.var_info_parametres.set("Envoi impossible : carte non connectée ou pas encore prête.")
+#            return
+#        if self.acquisition_active:
+#            self.var_info_parametres.set("Arrêtez l'acquisition avant d'envoyer les paramètres.")
+#            return
+#        try:
+#            # Le protocole envoie chaque réglage sur une ligne terminée par LF.
+#            # Exemple transmis : b"$1=100.000\\n"
+#            self.source.ser.write(("$$\r").encode("ascii"))
+#            self.source.ser.flush()
+#        except ERR_SERIE as e:
+#            self._perte_connexion(str(e))
+#            return
+#        self._maj_apercu_commandes()
+#        self.var_info_parametres.set(
+#            f"Paramètres lus à {self.port_courant}. "
+#        )
+
     def lire_parametres(self):
         if not self.source.connecte or not self.pret:
-            self.var_info_parametres.set("Envoi impossible : carte non connectée ou pas encore prête.")
+            self.var_info_parametres.set("Lecture impossible : carte non connectée ou pas encore prête.")
             return
         if self.acquisition_active:
-            self.var_info_parametres.set("Arrêtez l'acquisition avant d'envoyer les paramètres.")
+            self.var_info_parametres.set("Arrêtez l'acquisition avant de lire les paramètres.")
             return
+
+        # Table de correspondance numero (int) -> cle dans self.vars_parametres
+        numero_vers_cle = {
+            int(numero): cle
+            for (_label, _unite, numero, _valeur, cle) in self.parametres_carte
+        }
+
         try:
-            # Le protocole envoie chaque réglage sur une ligne terminée par LF.
-            # Exemple transmis : b"$1=100.000\\n"
+            # Vide les éventuels octets résiduels avant de demander $$
+            self.source.ser.reset_input_buffer()
             self.source.ser.write(("$$\r").encode("ascii"))
             self.source.ser.flush()
+
+            # Lecture des lignes jusqu'au timeout ou jusqu'à avoir reçu les 10 paramètres
+            lus = 0
+            fin = time.monotonic() + 1.0  # timeout global de 1 seconde
+            while time.monotonic() < fin and lus < len(numero_vers_cle):
+                raw = self.source.ser.readline()
+                if not raw:
+                    continue
+
+                ligne = raw.decode("ascii", errors="ignore").strip()
+                # Match "$1=100.000" ou "$10=-10.5"
+                m = re.match(r"^\$(\d+)\s*=\s*([+-]?\d+(?:\.\d+)?)$", ligne)
+                if m:
+                    num = int(m.group(1))
+                    val = m.group(2)
+                    cle = numero_vers_cle.get(num)
+                    if cle and cle in self.vars_parametres:
+                        self.vars_parametres[cle].set(val)
+                        lus += 1
+
         except ERR_SERIE as e:
             self._perte_connexion(str(e))
             return
+
         self._maj_apercu_commandes()
-        self.var_info_parametres.set(
-            f"Paramètres lus à {self.port_courant}. "
-        )
+        if lus == 0:
+            self.var_info_parametres.set("Aucune réponse reçue de la carte pour $$.")
+        else:
+            self.var_info_parametres.set(f"{lus} paramètre(s) lu(s) depuis {self.port_courant}.")
+
     def envoyer_parametres(self):
         if not self.source.connecte or not self.pret:
             self.var_info_parametres.set("Envoi impossible : carte non connectée ou pas encore prête.")
@@ -781,6 +858,17 @@ class App(tk.Tk):
         else:
             self._etat("Mesures réinitialisées.")
 
+    def calibrer(self):
+        if not (self.source.connecte and self.pret) or self.acquisition_active:
+            return
+        if messagebox.askyesno("Calibration", "Calibrer le rotor sans masse additionnelle", parent=self):
+            self._vider_queue()
+            self._reinitialiser_affichage()
+            self.acquisition_active = True
+            self._maj_boutons()
+            self._etat("Calibration")
+            self.source.calibrationavide(self.data_queue)
+    
     def lancer(self):
         if not (self.source.connecte and self.pret) or self.acquisition_active:
             return

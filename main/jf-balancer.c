@@ -66,7 +66,8 @@ _param_t param = {
     .nb_echantillons = 1024,
     .rpm_mesure = 2500,
     .rayon_correction_A_mm = 35,
-    .rayon_correction_B_mm = 20
+    .rayon_correction_B_mm = 20,
+    .angle_dephasage = 0
 };
 
 bool rpm_rdy ;
@@ -127,6 +128,7 @@ uint64_t laser_isr_last ;
 
 static volatile uint64_t laser_first = 0, laser_last = 0 ;
 static volatile int32_t laser_count = 10 ;
+static volatile uint16_t angle_dephasage ;
 
 balourd_t balourd_A,balourd_B ;
 
@@ -171,8 +173,11 @@ static void IRAM_ATTR imu_2_isr(void* arg)
 static void IRAM_ATTR laser_isr(void *arg)
 {
     uint64_t now = esp_timer_get_time();
-    gptimer_set_raw_count(start_led_timer, 1); 
-    gptimer_start(start_led_timer); 
+    uint64_t delay ;
+
+    //gpio_set_level(LED_PIN,1) ;
+    //gptimer_set_raw_count(led_timer, 0); 
+    //gptimer_start(led_timer); 
 
     if (laser_count == 0)
     {
@@ -184,7 +189,12 @@ static void IRAM_ATTR laser_isr(void *arg)
     period = now - laser_isr_last ;
     if(period > 0) freq_laser = 1000000 / period ;
     laser_rpm = freq_laser * 60 ;
-    laser_isr_last  = now;    
+    laser_isr_last  = now;
+    // Dephasage du strobe
+    delay = period / 360 * angle_dephasage ;
+    gptimer_set_raw_count(start_led_timer, delay); 
+    gptimer_start(start_led_timer);
+
     if(mesure_encours == true || mesure_encours2 == true)
     {
         if(laser_count < MAX_TOURS)
@@ -318,6 +328,7 @@ void envoyer_donnees_mesure(void) {
 void lancer_les_mesure(void)
 {
     uint16_t rpms[] = {2500,3000,3500} ;
+    angle_dephasage = param.angle_dephasage ;
     mesure = 0 ;
     //printf("###sample=%d###\n",SAMPLES);
     while(mesure < 3)
@@ -333,7 +344,7 @@ void lancer_les_mesure(void)
 void task_lecture_accel2()
 {
     float accely ;
-    struct bmi08_sensor_data acc2 ;
+    struct bmi08_sensor_data_f acc2 ;
     uint64_t decalage ;
     gpio_config_t io_conf_imu_2_isr = {
         .pin_bit_mask = (1ULL << IMU2_INT_PIN), // Sélection de la broche
@@ -367,8 +378,8 @@ void task_lecture_accel2()
                 raw_data2[nb_sample2].gyroy = -accely;
                 #endif
                 #ifdef CONFIG_BALANCER_IMU_BMI088
-                ESP_ERROR_CHECK(bmi088_esp32_read_accel(&imu2, &acc2)) ;
-                raw_data2[nb_sample2].gyroy = acc2.y ;
+                ESP_ERROR_CHECK(bmi088_esp32_read_accel_g(&imu2, &acc2)) ;
+                raw_data2[nb_sample2].gyroy = acc2.x ;
                 #endif
                 
                 //raw_data2[nb_sample2].time = current_time2 - laser_first ;
@@ -385,7 +396,7 @@ void task_lecture_accel2()
 void task_lecture_accel1()
 {
     float accely ;
-    struct bmi08_sensor_data acc1 ;
+    struct bmi08_sensor_data_f acc1 ;
     uint64_t decalage = 0 ;
     gpio_config_t io_conf_imu_1_isr = {
         .pin_bit_mask = (1ULL << IMU1_INT_PIN), // Sélection de la broche
@@ -429,8 +440,8 @@ void task_lecture_accel1()
                 raw_data1[nb_sample].gyroy = accely ;
                 #endif
                 #ifdef CONFIG_BALANCER_IMU_BMI088
-                ESP_ERROR_CHECK(bmi088_esp32_read_accel(&imu1, &acc1)) ;
-                raw_data1[nb_sample].gyroy = acc1.y ;
+                ESP_ERROR_CHECK(bmi088_esp32_read_accel_g(&imu1, &acc1)) ;
+                raw_data1[nb_sample].gyroy = acc1.x ;
                 #endif
                 
                  
@@ -519,16 +530,16 @@ void calcul_des_resultats(void)
         float dtmax2 = 0;
 
         for (int i = 1; i < nb_sample; i++) {
-            float d = fabsf(raw_data1[i].time - raw_data1[i-1].time - 1000.0f);
+            float d = fabsf(raw_data1[i].time - raw_data1[i-1].time - 625.0f);
             if (d > dtmax) dtmax = d;
         }
-        printf("plan A : ecart max a 1 ms = %.0f us\n", dtmax);
+        printf("plan A : ecart max a 625 µs = %.0f us\n", dtmax);
 
         for (int i = 1; i < nb_sample2; i++) {
-            float d = fabsf(raw_data2[i].time - raw_data2[i-1].time - 1000.0f);
+            float d = fabsf(raw_data2[i].time - raw_data2[i-1].time - 625.0f);
             if (d > dtmax2) dtmax2 = d;
         }
-        printf("plan B : ecart max a 1 ms = %.0f us\n", dtmax2);
+        printf("plan B : ecart max a 625 µs = %.0f us\n", dtmax2);
         
         /*********Lockin MPU 1 *********************/
         /*for (int i = 0; i < nb_sample; i++) {
@@ -705,15 +716,17 @@ void init_led_timer(void)
 
     // 5. On prépare le timer (il est prêt, mais il attend l'ordre de démarrer)
     ESP_ERROR_CHECK(gptimer_enable(led_timer));
+    angle_dephasage = param.angle_dephasage ;
 }
+
 
 void init_start_led_timer(void)
 {
-    ESP_LOGI(TAG, "Timer1") ;
+    ESP_LOGI(TAG, "Timer de déphasage strobe") ;
     // 2. Base de temps à 1 MHz (1 tick = 1 microseconde)
     gptimer_config_t timer_config = {
         .clk_src = GPTIMER_CLK_SRC_DEFAULT,
-        .direction = GPTIMER_COUNT_UP,
+        .direction = GPTIMER_COUNT_DOWN,
         .resolution_hz = 1000000, 
     };
     ESP_ERROR_CHECK(gptimer_new_timer(&timer_config, &start_led_timer));
@@ -726,7 +739,7 @@ void init_start_led_timer(void)
 
     // 4. Configuration de l'alarme à 100 µs (One-Shot)
     gptimer_alarm_config_t alarm_config = {
-        .alarm_count = 1,             // 1 ticks = 1 microsecondes
+        .alarm_count = 0,             // 1 ticks = 1 microsecondes
         .reload_count = 0,
         .flags = {
             .auto_reload_on_alarm = false, //FALSE = Mode One-Shot (s'arrête après le déclenchement)
@@ -737,7 +750,7 @@ void init_start_led_timer(void)
     // 5. On prépare le timer (il est prêt, mais il attend l'ordre de démarrer)
     ESP_ERROR_CHECK(gptimer_enable(start_led_timer));
 
-    ESP_LOGI(TAG, "Timer2") ;
+    ESP_LOGI(TAG, "Timer de durée de strobe") ;
         // 2. Base de temps à 1 MHz (1 tick = 1 microseconde)
     gptimer_config_t timer_config2 = {
         .clk_src = GPTIMER_CLK_SRC_DEFAULT,
@@ -752,9 +765,9 @@ void init_start_led_timer(void)
     };
     ESP_ERROR_CHECK(gptimer_register_event_callbacks(led_timer, &cbs2, NULL));
 
-    // 4. Configuration de l'alarme à 100 µs (One-Shot)
+    // 4. Configuration de l'alarme à 200 µs (One-Shot)
     gptimer_alarm_config_t alarm_config2 = {
-        .alarm_count = 200,             // 100 ticks = 100 microsecondes
+        .alarm_count = 80,             // microsecondes
         .reload_count = 0,
         .flags = {
             .auto_reload_on_alarm = false, //FALSE = Mode One-Shot (s'arrête après le déclenchement)
@@ -780,17 +793,17 @@ void app_main(void)
     START_MESURE = false ;
     init_start_led_timer() ;
     
-
+    //read_bmi088() ;
     #ifdef CONFIG_BALANCER_IMU_BMI088
     config_imu(&imu1,&imu2) ;
+    
     #endif
     #ifdef CONFIG_BALANCER_IMU_MPU6050
     ESP_ERROR_CHECK(i2cdev_init());
     config_mpu(&dev1,&dev2) ;   
     #endif
     ESP_ERROR_CHECK(servo_init(&esc,GPIO_NUM_23,LEDC_CHANNEL_0)) ;
-    //ESP_LOGI(TAG, "Création de l'évenement") ;
-    //data_rdy = xEventGroupCreate();
+
     acq_evt = xEventGroupCreate();
     ESP_ERROR_CHECK(gpio_install_isr_service(0)) ;
     ESP_LOGI(TAG, "Création de la tache") ;
@@ -811,9 +824,9 @@ void app_main(void)
     gpio_config_t io_conf_laser_isr = {
         .pin_bit_mask = (1ULL << LASER_INT_PIN), // Sélection de la broche
         .mode = GPIO_MODE_INPUT,                   // Mode Entrée
-        .pull_up_en = GPIO_PULLUP_ENABLE,          // Active la résistance de Pull-up interne
+        .pull_up_en = GPIO_PULLUP_DISABLE,          // Active la résistance de Pull-up interne
         .pull_down_en = GPIO_PULLDOWN_DISABLE,      // Désactive la résistance de Pull-down
-        .intr_type = GPIO_INTR_NEGEDGE             // Déclenchement sur Flanc Descendant (Falling Edge)
+        .intr_type = GPIO_INTR_POSEDGE             // Déclenchement sur Flanc Descendant (Falling Edge)
     };
 
         gpio_config_t io_led = {

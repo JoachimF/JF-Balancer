@@ -144,12 +144,14 @@ void read_bmi088(void) {
     ESP_ERROR_CHECK(bmi088_esp32_init(&imu1, SPI2_HOST, CS_ACC_1));
     ESP_ERROR_CHECK(bmi088_esp32_init(&imu2, SPI2_HOST, CS_ACC_2));
 
-    struct bmi08_sensor_data acc1, acc2;
+    struct bmi08_sensor_data_f acc1, acc2;
 
     while (1) {
-        if (bmi088_esp32_read_accel(&imu1, &acc1) == ESP_OK && bmi088_esp32_read_accel(&imu2, &acc2) == ESP_OK) {
-            ESP_LOGI("ACCEL", "IMU1: X=%d Y=%d Z=%d | IMU2: X=%d Y=%d Z=%d",
-                     acc1.x, acc1.y, acc1.z, acc2.x, acc2.y, acc2.z);
+        if (bmi088_esp32_read_accel_g(&imu1, &acc1) == ESP_OK && bmi088_esp32_read_accel_g(&imu2, &acc2) == ESP_OK) {
+            ESP_LOGI("ACCEL", "IMU1: X=%f Y=%f Z=%f ID=%d | IMU2: X=%f Y=%f Z=%f ID=%d",
+                     acc1.x, acc1.y, acc1.z, imu1.dev.accel_chip_id, acc2.x, acc2.y, acc2.z, imu1.dev.accel_chip_id);
+            //ESP_LOGI("ACCEL", "Range enum = 0x%02X ODR = 0x%02X BW = 0X%02X",imu1.dev.accel_cfg.range,imu1.dev.accel_cfg.odr,imu1.dev.accel_cfg.bw) ;
+            //ESP_LOGI("ACCEL", "Range enum = 0x%02X ODR = 0x%02X BW = 0X%02X",imu2.dev.accel_cfg.range,imu2.dev.accel_cfg.odr,imu2.dev.accel_cfg.bw) ;
             //ESP_LOGI("ACCEL", "IMU1: X=%d Y=%d Z=%d",
             //        acc1.x, acc1.y, acc1.z);
         }

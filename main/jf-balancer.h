@@ -6,4 +6,5 @@
 void calcul_des_resultats(void) ;
 void envoyer_donnees_mesure(void) ;
 void calcul_des_angles(data_mpu_t *data,uint16_t nb_mesure) ;
+
 #endif
